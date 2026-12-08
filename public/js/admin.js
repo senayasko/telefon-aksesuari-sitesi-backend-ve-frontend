@@ -1,4 +1,37 @@
 /** * VİTRİN — Yönetim (Admin) Paneli Mantığı * Kullanıcı Girişi (Auth Gate), Sipariş Durumu Güncelleme ve Canlı Stok. */ let adminOrders = [];
+async function fetchContactMessages() {
+  const container = document.getElementById('admin-contact-list');
+  if (!container) return;
+  container.textContent = 'Mesajlar yükleniyor…';
+  try {
+    const response = await fetch('/api/admin/contact-messages', { cache: 'no-store' });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message);
+    container.replaceChildren();
+    if (!data.messages.length) container.textContent = 'Henüz iletişim mesajı yok.';
+    for (const message of data.messages) {
+      const card = document.createElement('article');
+      card.className = 'p-5 rounded-lg bg-white border border-zinc-300 space-y-2';
+      const heading = document.createElement('h3');
+      heading.className = 'font-bold text-sm';
+      heading.textContent = `${message.subject} — ${message.name}`;
+      const meta = document.createElement('p');
+      meta.className = 'text-xs text-zinc-500 break-words';
+      meta.textContent = `${message.email} · ${new Date(message.createdAt).toLocaleString('tr-TR')}`;
+      const text = document.createElement('p');
+      text.className = 'text-sm whitespace-pre-wrap break-words';
+      text.textContent = message.message;
+      const reply = document.createElement('a');
+      reply.className = 'inline-block text-xs font-bold text-cyan-700 underline';
+      reply.textContent = 'E-posta ile yanıtla';
+      reply.href = `mailto:${encodeURIComponent(message.email)}?subject=${encodeURIComponent('Re: ' + message.subject)}`;
+      card.append(heading, meta, text, reply);
+      container.append(card);
+    }
+  } catch {
+    container.textContent = 'Mesajlar yüklenemedi. Oturumunuzu kontrol edip Yenile düğmesini kullanın.';
+  }
+}
 let adminProducts = []; document.addEventListener('DOMContentLoaded', () => { checkAdminAuth(); setupAdminTabs();
 }); 
 async function checkAdminAuth() { let isAuth = false; try { const response = await fetch('/api/session'); const data = await response.json(); isAuth = response.ok && data.user?.role === 'admin'; } catch {} const loginGate = document.getElementById('admin-login-gate'); const dashboard = document.getElementById('admin-dashboard-container'); if (isAuth) { loginGate?.classList.add('hidden'); dashboard?.classList.remove('hidden'); loadAdminData(); } else { loginGate?.classList.remove('hidden'); dashboard?.classList.add('hidden'); }
@@ -8,7 +41,7 @@ async function handleAdminCode(event) { event.preventDefault(); const errorMsg =
 async function handleAdminLogout() { await fetch('/api/users/logout', { method: 'POST' }); sessionStorage.removeItem('vitrin_admin_auth'); checkAdminAuth(); showAdminToast('Çıkış yapıldı.', 'info');
 } 
 async function revokeAllAdminSessions() { if (!window.confirm('Açık tüm yönetici oturumları kapatılacak. Devam edilsin mi?')) return; try { const response = await fetch('/api/admin/sessions/revoke', { method: 'POST' }); const data = await response.json(); if (!response.ok || !data.success) throw new Error(data.message); sessionStorage.removeItem('vitrin_admin_auth'); await checkAdminAuth(); showAdminToast('Tüm yönetici oturumları kapatıldı.', 'info'); } catch (error) { showAdminToast(error.message || 'Oturumlar kapatılamadı.', 'error'); } }
-async function loadAdminData() { await Promise.all([ fetchStats(), fetchOrders(), fetchProducts() ]);
+async function loadAdminData() { await Promise.all([ fetchStats(), fetchOrders(), fetchProducts(), fetchContactMessages() ]);
 } async function fetchStats() { try { const res = await fetch('/api/stats'); const data = await res.json(); if (data.success && data.stats) { renderStats(data.stats); } } catch (err) { console.error('İstatistik yüklenemedi:', err); }
 } function renderStats(stats) { document.getElementById('stat-revenue').innerText = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(stats.totalRevenue); document.getElementById('stat-orders').innerText = stats.totalOrders; document.getElementById('stat-pending').innerText = stats.pendingOrders; document.getElementById('stat-low-stock').innerText = stats.lowStockCount; document.getElementById('stat-seo-score').innerText = `${stats.seoScore}/100`;
 } async function fetchOrders() { try { const res = await fetch('/api/orders'); const data = await res.json(); if (data.success) { adminOrders = data.orders; renderOrdersTable(adminOrders); } } catch (err) { console.error('Siparişler yüklenemedi:', err); }

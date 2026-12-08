@@ -21,6 +21,8 @@ The server uses port 3000 by default. Set `PORT` to use a different port.
 
 ## Features
 
+- Contact form in the footer's “İletişim & Mağaza” window. Messages are validated and saved to `contact-messages.json` locally or the existing PostgreSQL storage in production. Administrators can read them in “İletişim Mesajları” and reply using their email app. The form does not automatically send email and needs no SMTP configuration.
+
 - Product catalog with search, filters and variants
 - Cart, coupons and a buy-three-pay-for-two offer
 - Checkout with bank transfer, cash on delivery and simulated card payment

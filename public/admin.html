@@ -74,7 +74,8 @@
                                       <button data-tab="orders" class="admin-tab-btn py-2 px-4 rounded-xl border border-zinc-950 text-zinc-950 bg-zinc-100 transition-all"> Sipariş Yönetimi (Kriter 12) </button>
                                         <button data-tab="inventory" class="admin-tab-btn py-2 px-4 rounded-xl border border-transparent text-zinc-500 hover:text-zinc-950 transition-all"> Canlı Stok & Envanter (Kriter 2) </button>
                                           <button data-tab="coupons" class="admin-tab-btn py-2 px-4 rounded-xl border border-transparent text-zinc-500 hover:text-zinc-950 transition-all"> Kuponlar & Kampanyalar (Kriter 6) </button>
-                                            <button data-tab="checklist" class="admin-tab-btn py-2 px-4 rounded-xl border border-transparent text-zinc-500 hover:text-zinc-950 transition-all"> 12 Kriter Raporu </button>
+                                            <button data-tab="messages" class="admin-tab-btn py-2 px-4 rounded-xl border border-transparent text-zinc-500 hover:text-zinc-950 transition-all">İletişim Mesajları</button>
+<button data-tab="checklist" class="admin-tab-btn py-2 px-4 rounded-xl border border-transparent text-zinc-500 hover:text-zinc-950 transition-all"> 12 Kriter Raporu </button>
                                             </div> <!-- Tab 1: Orders --> <div id="tab-pane-orders" class="admin-tab-pane space-y-3">
                                             <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-center justify-between">
                                               <span>
@@ -148,7 +149,10 @@
                                                                                               <p class="text-xs text-zinc-600">Akademik Değerlendirme İndirimi.</p>
                                                                                               </div>
                                                                                             </div>
-                                                                                          </div> <!-- Tab 4: Checklist --> <div id="tab-pane-checklist" class="admin-tab-pane hidden space-y-3">
+                                                                                          </div> <section id="tab-pane-messages" class="admin-tab-pane hidden space-y-3">
+  <div class="flex justify-between items-center"><h2 class="text-lg font-bold">İletişim Mesajları</h2><button type="button" onclick="fetchContactMessages()" class="text-sm font-bold underline">Yenile</button></div>
+  <div id="admin-contact-list" class="space-y-3" aria-live="polite"></div>
+</section><!-- Tab 4: Checklist --> <div id="tab-pane-checklist" class="admin-tab-pane hidden space-y-3">
                                                                                           <div class="p-6 rounded-lg bg-white border border-zinc-400 ">
                                                                                             <h3 class="text-base font-bold text-zinc-950 font-display mb-4">12 Kriter Uyumluluk Denetimi (12/12)</h3>
                                                                                               <div class="space-y-2 text-xs">
@@ -254,6 +258,6 @@
                                                                                                                                                                         </div>
                                                                                                                                                                       </div>
                                                                                                                                                                     </div>
-                                                                                                                                                                  </div> <script src="/js/admin.js?v=admin-email-20260930"></script>
+                                                                                                                                                                  </div> <script src="/js/admin.js?v=contact-20261208"></script>
                                                                                                                                                                 </body>
                                                                                                                                                               </html>

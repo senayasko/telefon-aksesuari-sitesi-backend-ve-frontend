@@ -1,5 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap');
 /* VİTRİN — Cool Gray Industrial D2C Aesthetics & Compact Grid */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap'); :root { --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; --font-display: 'Space Grotesk', sans-serif; --bg-body: #e3d6fb; /* Y2K Light Purple (darker) */ --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-subtle: #cbd5e1; --border-strong: #94a3b8; --accent-cyan: #0284c7;
+.contact-intro { margin-bottom: 24px; }
+.contact-eyebrow { color: var(--accent-cyan); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.contact-intro h4 { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.2; margin: 10px 0; letter-spacing: -.04em; }
+.contact-intro p, .contact-hint { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+.contact-form { display: grid; gap: 18px; }
+.contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.contact-subject label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
+.contact-subject select { width: 100%; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px; background: white; color: var(--text-main); font: inherit; font-size: 14px; }
+.contact-form input, .contact-form textarea { font-size: 16px; }
+.contact-form textarea { min-height: 132px; resize: vertical; }
+.contact-submit { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 12px 18px; border-radius: 8px; background: #09090b; color: white; font-size: 13px; font-weight: 800; transition: background .15s; }
+.contact-submit:hover { background: #27272a; }
+.contact-submit:disabled { cursor: wait; opacity: .65; }
+.contact-form :focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+.contact-status { font-size: 13px; line-height: 1.6; border-radius: 8px; }
+.contact-status:not(:empty) { padding: 12px; }
+.contact-status[data-state="success"] { background: #ecfdf5; color: #065f46; }
+.contact-status[data-state="error"] { background: #fff1f2; color: #9f1239; }
+.contact-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 540px) { .contact-fields { grid-template-columns: 1fr; gap: 18px; } .contact-intro h4 { font-size: 25px; } }
+:root { --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; --font-display: 'Space Grotesk', sans-serif; --bg-body: #e3d6fb; /* Y2K Light Purple (darker) */ --bg-card: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-subtle: #cbd5e1; --border-strong: #94a3b8; --accent-cyan: #0284c7;
 } body { font-family: var(--font-main); color: var(--text-main); overflow-x: hidden; -webkit-font-smoothing: antialiased; background-color: var(--bg-body);
 } h1, h2, h3, .font-display { font-family: var(--font-display);
 } /* Clean UI font (Plus Jakarta Sans) — modal & UI başlıkları için */

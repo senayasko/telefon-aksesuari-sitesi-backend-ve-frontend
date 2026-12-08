@@ -696,15 +696,37 @@ dataRoutes.post('/api/newsletter', (req, res) => {
 
 // 10. Contact form submission
 dataRoutes.post('/api/contact', (req, res) => {
-  const { name, email, subject, message } = req.body;
-  if (!name || !email || !message) {
-    return res.status(400).json({ success: false, message: 'Lütfen zorunlu alanları doldurunuz.' });
+  const body = req.body || {};
+  const fields = ['name', 'email', 'subject', 'message'];
+  if (fields.some(key => typeof body[key] !== 'string')) {
+    return res.status(400).json({ success: false, message: 'Lütfen tüm alanları doldurunuz.' });
   }
-
-  res.json({
+  const { name, email, subject, message } = Object.fromEntries(fields.map(key => [key, body[key].trim()]));
+  if (name.length < 2 || name.length > 100 || email.length > 254 || !isEmail(email) || /[\r\n]/.test(email) ||
+      !['Siparişim', 'Ürün bilgisi', 'İade ve değişim', 'Diğer'].includes(subject) || message.length < 10 || message.length > 3000) {
+    return res.status(400).json({ success: false, message: 'Ad soyad, e-posta, konu ve 10-3000 karakterlik mesajınızı kontrol ediniz.' });
+  }
+  if (body.website) {
+    return res.status(400).json({ success: false, message: 'Mesaj gönderilemedi. Lütfen tekrar deneyin.' });
+  }
+  const messages = readData('contact-messages.json');
+  const normalizedEmail = email.toLowerCase();
+  if (messages.some(item => item.email === normalizedEmail && Date.now() - Date.parse(item.createdAt) < 60000)) {
+    return res.status(429).json({ success: false, message: 'Yeni bir mesaj göndermek için bir dakika bekleyiniz.' });
+  }
+  const id = require('node:crypto').randomUUID();
+  messages.push({ id, name, email: normalizedEmail, subject, message, createdAt: new Date().toISOString() });
+  writeData('contact-messages.json', messages);
+  res.status(201).json({
     success: true,
-    message: 'Mesajınız başarıyla iletildi! Müşteri temsilcimiz en kısa sürede dönüş yapacaktır.'
+    message: 'Mesajınız alındı. Yanıtımız için e-posta adresinizi kontrol edebilirsiniz.',
+    id
   });
+});
+
+dataRoutes.get('/api/admin/contact-messages', (req, res) => {
+  res.header('Cache-Control', 'no-store');
+  res.json({ success: true, messages: readData('contact-messages.json').slice().reverse() });
 });
 
 // 11. Admin dashboard statistics
